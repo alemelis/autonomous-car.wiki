@@ -1,6 +1,6 @@
 # Behavioral Cloning
 
-This report discusses the dataset preparation and the model training for the project on behavioral cloning. The test runs are discussed toward the end of the document.
+This document discusses the dataset preparation and the model training for the project on behavioral cloning. The test runs are discussed toward the end of the document.
 
 The proposed convolutional neural network (CNN) is a very small one as it has _41_ parameters. This idea comes from [this post](https://medium.com/@xslittlegrass/self-driving-car-in-a-simulator-with-a-tiny-neural-network-13d33b871234#.p50e94pcl) and it is discussed in the Architecture section. The CNN, made of a single 1x1 convolutional layer with two filters, performs well-enough to keep the car in track.
 
@@ -110,17 +110,28 @@ The model successfully drives the virtual car along the track. The car never lea
 
 However, the model seems to enjoy frightening the passengers as it tends to steer right at the end of the bends.
 
-![img](gifs/bc3.gif)![img](http://i.giphy.com/l0EwZJ1tXM3v6ypTq.gif)
+![img](gifs/bc3.gif)![img](gifs/bc4.gif)
 
-By increasing the throttle to `0.3`, the model is able to finish also the mountain track. This track is easier to process because of the continuous yellow lanes on the track sides. The car goes at full speed without touching the rock sides.
+By increasing the throttle to `0.3`, the model is able to finish also the __unseen__(!!!) mountain track ([video](https://youtu.be/Ec5RDMsQr5k)). This track is easier to process because of the continuous yellow lanes on the track sides. The car goes at full speed without touching the rocky sides.
 
-![img](http://i.giphy.com/26gsxMiCxB0MoVh6g.gif)![img](http://i.giphy.com/l0Ex993RZekjTPLjO.gif)
-![img](http://i.giphy.com/26gs9aUTn2CtvnGCc.gif)![img](http://i.giphy.com/l3q2ZHeNU0k3g1Q2s.gif)
+![img](gifs/bc5.gif)
+<!-- ![img](http://i.giphy.com/l0Ex993RZekjTPLjO.gif)
+![img](http://i.giphy.com/26gs9aUTn2CtvnGCc.gif)
+![img](http://i.giphy.com/l3q2ZHeNU0k3g1Q2s.gif) -->
 
 #### Known limitations
 
 * The model has been trained on images taken with a certain frame rate (related to the __Simple__ graphics options). Therefore, the tests should be done at the same frame rate. __Higher or lower fps streaming result in the model not being able to drive the car on the track.__
 
-![img](http://i.giphy.com/1iLp8Ago8gVsQmje.gif)
+![img](gifs/bc6.gif)
 
-* The model returns only the steering angle. By adding a second output neuron, we could train the model on the throttle values from the `.csv` file. However, this strategy did not succeeded as the car would need also to be trained on the current velocity. I did not find a way to combine the images from the cameras with the speed value, yet. In the forum, George [suggested](https://carnd-forums.udacity.com/questions/26220933/need-help-connecting-the-dots-between-images-steering-angles-and-throttle) to parameterize the throttle value in function of the steering angle. The car accelerates when on a straight road and decelerates while in a bend. This approach works but I have not included in my `drive.py` as I'd like the model to learn directly from the images the throttle value.
+* The model returns only the steering angle. By adding a second output neuron, we could train the model on the throttle values from the `.csv` file. However, this strategy did not succeeded as the car would need also to be trained on the current velocity. I did not find a way to combine the images from the cameras with the speed value, yet. In the forum, George [suggested](https://carnd-forums.udacity.com/questions/26220933/need-help-connecting-the-dots-between-images-steering-angles-and-throttle) to parameterize the throttle value in function of the steering angle: `throttle = (DESIRED_SPEED-float(speed))*Kp`. The car accelerates when on a straight road and decelerates while in a bend. It can be defined a constant value for the _desired speed_ and `Kp` is the proportionality constant also known as [loop gain](https://en.wikipedia.org/wiki/PID_controller). `Kp=0.5` should return good results.
+
+### Few more ideas
+
+* Use [ELU](https://arxiv.org/pdf/1511.07289v1.pdf) over ReLU activation function.
+* [NVIDIA](https://chatbotslife.com/learning-human-driving-behavior-using-nvidias-neural-network-model-and-image-augmentation-80399360efee#.j1yr0so45) model;
+* [Comma.ai](https://github.com/commaai/research/blob/master/train_steering_model.py) model;
+* [more](http://machinelearningmastery.com/dropout-regularization-deep-learning-models-keras/) and [more](http://www.cs.toronto.edu/~rsalakhu/papers/srivastava14a.pdf) on dropout;
+* on [batch size](http://stats.stackexchange.com/questions/140811/how-large-should-the-batch-size-be-for-stochastic-gradient-descent) for stochastic gradient descent;
+* models from fellow students [1](https://medium.com/@ksakmann/behavioral-cloning-make-a-car-drive-like-yourself-dc6021152713#.5dr15may7), [2](https://chatbotslife.com/using-augmentation-to-mimic-human-driving-496b569760a9#.ohws2l5xh) (augmentation), [3](https://medium.com/@vivek.yadav/cloning-a-car-to-mimic-human-driving-using-pretrained-vgg-networks-ac5c1f0e5076#.q6wvh54iz) (pretrained VGG net).
