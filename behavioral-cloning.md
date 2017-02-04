@@ -106,11 +106,11 @@ The throttle is kept constant to `0.2`. However, in the view of driving in the m
 
 The model successfully drives the virtual car along the track. The car never leaves the track (and, most importantly, it does not wander all over the bottom of the lake!) and the ledges are not touched by the tires.
 
-![img](http://i.giphy.com/26xBBb48oTdUnQRvq.gif)![img](http://i.giphy.com/26gsoweDJTT52QPJK.gif)
+![img](gifs/bc1.gif)![img](gifs/bc2.gif)
 
 However, the model seems to enjoy frightening the passengers as it tends to steer right at the end of the bends.
 
-![img](http://i.giphy.com/l0EwZhkgwlvFToQi4.gif)![img](http://i.giphy.com/l0EwZJ1tXM3v6ypTq.gif)
+![img](gifs/bc3.gif)![img](http://i.giphy.com/l0EwZJ1tXM3v6ypTq.gif)
 
 By increasing the throttle to `0.3`, the model is able to finish also the mountain track. This track is easier to process because of the continuous yellow lanes on the track sides. The car goes at full speed without touching the rock sides.
 
